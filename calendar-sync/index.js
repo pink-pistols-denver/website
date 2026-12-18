@@ -1,7 +1,9 @@
 "use strict";
 
 const functions = require("@google-cloud/functions-framework");
-const { google } = require("googleapis");
+// Only the Calendar API client, not the full "googleapis" bundle
+// (which is ~200 MB of every Google API and bloats the deploy image).
+const { calendar: createCalendarClient, auth: googleAuth } = require("@googleapis/calendar");
 
 const {
     verifySignature,
@@ -28,9 +30,9 @@ const GOOGLE_CALENDAR_ID = "c_213d287c1cd3b961c6a3b6c69da6e5018cbd47837ba4d87333
 // webhook requests.
 const TICKETTAILOR_WEBHOOK_SECRET = process.env.TICKETTAILOR_WEBHOOK_SECRET;
 
-const calendar = google.calendar({
+const calendar = createCalendarClient({
     version: "v3",
-    auth: new google.auth.GoogleAuth({
+    auth: new googleAuth.GoogleAuth({
         scopes: ["https://www.googleapis.com/auth/calendar.events"]
     })
 });

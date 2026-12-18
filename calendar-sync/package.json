@@ -13,6 +13,6 @@
   },
   "dependencies": {
     "@google-cloud/functions-framework": "^3.4.0",
-    "googleapis": "^173.0.0"
+    "@googleapis/calendar": "^20.2.0"
   }
 }
